@@ -1,0 +1,238 @@
+/* ========================================
+   TradeZen Labs — Custom Animations & Styles
+   Lightweight CSS layer on top of Tailwind CDN
+   ======================================== */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+/* ---- ROOT DESIGN TOKENS ---- */
+:root {
+  --tz-dark-900: #020617;
+  --tz-dark-800: #0b1329;
+  --tz-dark-700: #0f172a;
+  --tz-emerald: #34d399;
+  --tz-emerald-dim: rgba(52, 211, 153, 0.08);
+  --tz-glow: 0 0 40px rgba(52, 211, 153, 0.12);
+  --tz-glow-strong: 0 0 60px rgba(52, 211, 153, 0.18);
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ---- SCROLL-TRIGGERED REVEAL ---- */
+.tz-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tz-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.tz-reveal-delay-1 { transition-delay: 0.1s; }
+.tz-reveal-delay-2 { transition-delay: 0.2s; }
+.tz-reveal-delay-3 { transition-delay: 0.3s; }
+.tz-reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ---- HERO GRID ANIMATION ---- */
+@keyframes gridPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+.hero-grid {
+  animation: gridPulse 8s ease-in-out infinite;
+}
+
+/* ---- FLOATING GLOW ORB ---- */
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 15px) scale(0.95); }
+}
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: orbFloat 12s ease-in-out infinite;
+  pointer-events: none;
+}
+.glow-orb-1 {
+  width: 400px; height: 400px;
+  background: rgba(52, 211, 153, 0.06);
+  top: 10%; left: 15%;
+}
+.glow-orb-2 {
+  width: 300px; height: 300px;
+  background: rgba(20, 184, 166, 0.05);
+  bottom: 20%; right: 10%;
+  animation-delay: -4s;
+}
+
+/* ---- DEMO WIDGET GLOW RING ---- */
+@keyframes ringPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.15); }
+  50% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+}
+.demo-widget {
+  animation: ringPulse 3s ease-in-out infinite;
+}
+
+/* ---- FEATURE CARD HOVER GLOW ---- */
+.feature-card {
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.feature-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  padding: 1px;
+  background: linear-gradient(135deg, transparent 40%, rgba(52, 211, 153, 0.15) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.feature-card:hover::before {
+  opacity: 1;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--tz-glow);
+}
+
+/* ---- STAT COUNTER SHIMMER ---- */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.stat-value {
+  background: linear-gradient(90deg, #34d399 0%, #5eead4 40%, #ffffff 50%, #5eead4 60%, #34d399 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ---- FAQ ACCORDION ---- */
+.faq-item { cursor: pointer; }
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              padding 0.3s ease;
+  padding-top: 0;
+}
+.faq-item.open .faq-answer {
+  max-height: 300px;
+  padding-top: 0.75rem;
+}
+.faq-chevron {
+  transition: transform 0.3s ease;
+}
+.faq-item.open .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* ---- NAVBAR ---- */
+.tz-nav {
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  transition: all 0.3s ease;
+}
+.tz-nav.scrolled {
+  background: rgba(2, 6, 23, 0.85);
+  border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+}
+
+/* ---- CTA BUTTON SHINE ---- */
+@keyframes btnShine {
+  0% { left: -75%; }
+  100% { left: 125%; }
+}
+.cta-primary {
+  position: relative;
+  overflow: hidden;
+}
+.cta-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transform: skewX(-20deg);
+  animation: btnShine 4s ease-in-out infinite;
+}
+
+/* ---- PRICING CARD POPULAR BADGE ---- */
+.pricing-popular {
+  position: relative;
+}
+.pricing-popular::after {
+  content: 'MOST POPULAR';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #34d399, #14b8a6);
+  color: #020617;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 4px 16px;
+  border-radius: 9999px;
+  letter-spacing: 0.08em;
+}
+
+/* ---- SMOOTH SCROLLBAR ---- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--tz-dark-900); }
+::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+/* ---- MOBILE NAV TOGGLE ---- */
+.mobile-menu {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.mobile-menu.open {
+  max-height: 300px;
+}
+
+/* ---- HOW IT WORKS CONNECTOR LINE ---- */
+.step-connector {
+  position: relative;
+}
+.step-connector::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -2rem;
+  width: 2rem;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(52, 211, 153, 0.3), transparent);
+}
+@media (max-width: 768px) {
+  .step-connector::after { display: none; }
+}
+
+/* ---- TRUSTED BY LOGOS TICKER ---- */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.logo-ticker {
+  animation: ticker 20s linear infinite;
+}
+.logo-ticker:hover {
+  animation-play-state: paused;
+}
